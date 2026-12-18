@@ -7,10 +7,14 @@
         "classic": "Classic",
         "diagonal": "Diagonal",
         "antiKnight": "Anti-Knight",
+        "antiKing": "Anti-King",
         "killer": "Killer",
         "evenOdd": "Even/Odd",
         "hyper": "Hyper",
         "consecutive": "Consecutive",
+        "kropki": "Kropki",
+        "xv": "XV",
+        "sandwich": "Sandwich",
         "jigsaw": "Jigsaw",
         "thermo": "Thermo",
         "arrow": "Arrow"
@@ -33,10 +37,14 @@
         "classic": "Clássico",
         "diagonal": "Diagonal",
         "antiKnight": "Anti-Cavalo",
+        "antiKing": "Anti-Rei",
         "killer": "Killer",
         "evenOdd": "Par/Ímpar",
         "hyper": "Hyper",
         "consecutive": "Consecutivo",
+        "kropki": "Kropki",
+        "xv": "XV",
+        "sandwich": "Sanduíche",
         "jigsaw": "Jigsaw",
         "thermo": "Termômetro",
         "arrow": "Flecha"
@@ -59,10 +67,14 @@
         "classic": "Clásico",
         "diagonal": "Diagonal",
         "antiKnight": "Anticaballo",
+        "antiKing": "Antirrey",
         "killer": "Killer",
         "evenOdd": "Par/Impar",
         "hyper": "Hyper",
         "consecutive": "Consecutivo",
+        "kropki": "Kropki",
+        "xv": "XV",
+        "sandwich": "Sándwich",
         "jigsaw": "Jigsaw",
         "thermo": "Termómetro",
         "arrow": "Flecha"
@@ -85,10 +97,14 @@
         "classic": "Classique",
         "diagonal": "Diagonal",
         "antiKnight": "Anti-cavalier",
+        "antiKing": "Anti-roi",
         "killer": "Killer",
         "evenOdd": "Pair/Impair",
         "hyper": "Hyper",
         "consecutive": "Consécutif",
+        "kropki": "Kropki",
+        "xv": "XV",
+        "sandwich": "Sandwich",
         "jigsaw": "Jigsaw",
         "thermo": "Thermo",
         "arrow": "Flèche"
@@ -111,10 +127,14 @@
         "classic": "Klassisch",
         "diagonal": "Diagonal",
         "antiKnight": "Anti-Springer",
+        "antiKing": "Anti-König",
         "killer": "Killer",
         "evenOdd": "Gerade/Ungerade",
         "hyper": "Hyper",
         "consecutive": "Konsekutiv",
+        "kropki": "Kropki",
+        "xv": "XV",
+        "sandwich": "Sandwich",
         "jigsaw": "Jigsaw",
         "thermo": "Thermo",
         "arrow": "Pfeil"
@@ -137,10 +157,14 @@
         "classic": "Klasyczne",
         "diagonal": "Przekątne",
         "antiKnight": "Antyskoczek",
+        "antiKing": "Antykról",
         "killer": "Killer",
         "evenOdd": "Parzyste/Nieparzyste",
         "hyper": "Hyper",
         "consecutive": "Kolejne",
+        "kropki": "Kropki",
+        "xv": "XV",
+        "sandwich": "Sandwich",
         "jigsaw": "Jigsaw",
         "thermo": "Termometr",
         "arrow": "Strzałka"
@@ -163,10 +187,14 @@
         "classic": "Классика",
         "diagonal": "Диагональное",
         "antiKnight": "Антиконь",
+        "antiKing": "Антикороль",
         "killer": "Киллер",
         "evenOdd": "Чёт/нечет",
         "hyper": "Гипер",
         "consecutive": "Последовательное",
+        "kropki": "Кропки",
+        "xv": "XV",
+        "sandwich": "Сэндвич",
         "jigsaw": "Пазл",
         "thermo": "Термометр",
         "arrow": "Стрелка"
@@ -189,10 +217,14 @@
         "classic": "クラシック",
         "diagonal": "対角線",
         "antiKnight": "アンチナイト",
+        "antiKing": "アンチキング",
         "killer": "キラー",
         "evenOdd": "偶数・奇数",
         "hyper": "ハイパー",
         "consecutive": "連続",
+        "kropki": "クロッキー",
+        "xv": "XV",
+        "sandwich": "サンドイッチ",
         "jigsaw": "ジグソー",
         "thermo": "サーモ",
         "arrow": "矢印"
@@ -215,10 +247,14 @@
         "classic": "클래식",
         "diagonal": "대각선",
         "antiKnight": "안티나이트",
+        "antiKing": "안티킹",
         "killer": "킬러",
         "evenOdd": "짝수/홀수",
         "hyper": "하이퍼",
         "consecutive": "연속",
+        "kropki": "크로키",
+        "xv": "XV",
+        "sandwich": "샌드위치",
         "jigsaw": "직소",
         "thermo": "온도계",
         "arrow": "화살표"
@@ -241,10 +277,14 @@
         "classic": "经典",
         "diagonal": "对角线",
         "antiKnight": "无马步",
+        "antiKing": "无王步",
         "killer": "杀手",
         "evenOdd": "奇偶",
         "hyper": "超级",
         "consecutive": "连续",
+        "kropki": "黑白点",
+        "xv": "XV",
+        "sandwich": "三明治",
         "jigsaw": "锯齿",
         "thermo": "温度计",
         "arrow": "箭头"
@@ -262,7 +302,7 @@
       "dailyDescription": "每天，所有人同一道题。"
     }
   },
-  "letters": "CDAKEHNJTW",
+  "letters": "CDAKEHNJTWGRVS",
   "variants": [
     "classic",
     "diagonal",
@@ -273,7 +313,11 @@
     "consecutive",
     "jigsaw",
     "thermo",
-    "arrow"
+    "arrow",
+    "antiKing",
+    "kropki",
+    "xv",
+    "sandwich"
   ],
   "tiers": [
     "easy",
@@ -299,6 +343,21 @@
       "medium",
       "hard",
       "insane"
+    ],
+    "antiKing": [
+      "easy",
+      "medium",
+      "hard",
+      "insane"
+    ],
+    "kropki": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "xv": [
+      "easy",
+      "medium"
     ],
     "evenOdd": [
       "easy",
@@ -336,6 +395,10 @@
       "easy",
       "medium",
       "hard"
+    ],
+    "sandwich": [
+      "easy",
+      "medium"
     ]
   }
 }

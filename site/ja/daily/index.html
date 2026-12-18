@@ -38,7 +38,7 @@
 </main>
 <footer class="wrap site-footer"><span>お問い合わせ: <a href="mailto:altcozygames@gmail.com">altcozygames@gmail.com</a></span><a href="/">制作：Alt Cozy Games</a></footer>
 <script>
-const D = {"t":{"intro":"友だちが {{date}} のデイリー数独を解きました。毎日みんなに同じ問題が出ます。今日の問題もどうぞ。","invalid":"このリンクは不完全です。今日のデイリー数独はアプリで遊べます。","ogTitle":"{{title}} · {{date}}","ogDescription":"毎日、みんなに同じ問題。","title":"デイリーチャレンジ","open":"アプリで開く"},"lang":"ja","play":"https://play.google.com/store/apps/details?id=com.altcozygames.advancedsudoku","pkg":"com.altcozygames.advancedsudoku"};
+const D = {"t":{"intro":"友だちが {{date}} のデイリー数独を解きました。毎日みんなに同じ問題が出ます。今日の問題もどうぞ。","invalid":"このリンクは不完全です。今日のデイリー数独はアプリで遊べます。","challenge":"友だちが今日のデイリー数独を {{time}} で解きました。このタイムに勝てますか？","challengeNamed":"{{name}}さんが今日のデイリー数独を {{time}} で解きました。このタイムに勝てますか？","ogTitle":"{{title}} · {{date}}","ogDescription":"毎日、みんなに同じ問題。","title":"デイリーチャレンジ","open":"アプリで開く"},"lang":"ja","play":"https://play.google.com/store/apps/details?id=com.altcozygames.advancedsudoku","pkg":"com.altcozygames.advancedsudoku"};
 const $ = (id) => document.getElementById(id);
 const raw = decodeURIComponent(location.pathname.split('/daily/')[1] || '').replace(/\/+$/, '');
 const valid = /^\d{4}-\d{2}-\d{2}$/.test(raw) && !Number.isNaN(Date.parse(raw + 'T00:00:00Z'));
@@ -49,6 +49,20 @@ if (valid) {
   $('title').textContent = fill(D.t.ogTitle, { title: D.t.title, date });
   $('intro').textContent = fill(D.t.intro, { date });
   referrer += '&daily=' + raw;
+  // A challenge (?t=<seconds>): the friend's time to beat, for today's daily only.
+  const t = new URLSearchParams(location.search).get('t') || '';
+  const seconds = /^\d{1,5}$/.test(t) ? Number(t) : 0;
+  if (seconds >= 1 && seconds <= 86400 && raw === new Date().toLocaleDateString('en-CA')) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = String(seconds % 60).padStart(2, '0');
+    const time = h ? h + ':' + String(m).padStart(2, '0') + ':' + s : m + ':' + s;
+    // And the friend's nickname (&n=), when it is a plain one: letters, digits, a few marks.
+    const n = (new URLSearchParams(location.search).get('n') || '').trim().replace(/\s+/g, ' ');
+    const name = [...n].length <= 16 && /^[\p{L}\p{N}](?:[\p{L}\p{N}\p{M} ._'-]*[\p{L}\p{N}\p{M}])?$/u.test(n) ? n : '';
+    $('intro').textContent = name ? fill(D.t.challengeNamed, { time, name }) : fill(D.t.challenge, { time });
+    referrer += '&t=' + seconds + (name ? '&n=' + encodeURIComponent(name) : '');
+  }
 } else if (raw) {
   $('intro').textContent = D.t.invalid;
 }
