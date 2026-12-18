@@ -38,7 +38,7 @@
 </main>
 <footer class="wrap site-footer"><span>联系我们: <a href="mailto:altcozygames@gmail.com">altcozygames@gmail.com</a></span><a href="/">由 Alt Cozy Games 制作</a></footer>
 <script>
-const D = {"t":{"intro":"朋友玩了 {{date}} 的每日数独。每天所有人的题目都一样：也来玩今天的吧。","invalid":"这个链接不完整。今天的每日数独在应用里等你。","ogTitle":"{{title}} · {{date}}","ogDescription":"每天，所有人同一道题。","title":"每日挑战","open":"在应用中打开"},"lang":"zh-Hans","play":"https://play.google.com/store/apps/details?id=com.altcozygames.advancedsudoku","pkg":"com.altcozygames.advancedsudoku"};
+const D = {"t":{"intro":"朋友玩了 {{date}} 的每日数独。每天所有人的题目都一样：也来玩今天的吧。","invalid":"这个链接不完整。今天的每日数独在应用里等你。","challenge":"一位朋友用 {{time}} 解开了今天的每日数独。你能更快吗？","challengeNamed":"{{name}} 用 {{time}} 解开了今天的每日数独。你能更快吗？","ogTitle":"{{title}} · {{date}}","ogDescription":"每天，所有人同一道题。","title":"每日挑战","open":"在应用中打开"},"lang":"zh-Hans","play":"https://play.google.com/store/apps/details?id=com.altcozygames.advancedsudoku","pkg":"com.altcozygames.advancedsudoku"};
 const $ = (id) => document.getElementById(id);
 const raw = decodeURIComponent(location.pathname.split('/daily/')[1] || '').replace(/\/+$/, '');
 const valid = /^\d{4}-\d{2}-\d{2}$/.test(raw) && !Number.isNaN(Date.parse(raw + 'T00:00:00Z'));
@@ -49,6 +49,20 @@ if (valid) {
   $('title').textContent = fill(D.t.ogTitle, { title: D.t.title, date });
   $('intro').textContent = fill(D.t.intro, { date });
   referrer += '&daily=' + raw;
+  // A challenge (?t=<seconds>): the friend's time to beat, for today's daily only.
+  const t = new URLSearchParams(location.search).get('t') || '';
+  const seconds = /^\d{1,5}$/.test(t) ? Number(t) : 0;
+  if (seconds >= 1 && seconds <= 86400 && raw === new Date().toLocaleDateString('en-CA')) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = String(seconds % 60).padStart(2, '0');
+    const time = h ? h + ':' + String(m).padStart(2, '0') + ':' + s : m + ':' + s;
+    // And the friend's nickname (&n=), when it is a plain one: letters, digits, a few marks.
+    const n = (new URLSearchParams(location.search).get('n') || '').trim().replace(/\s+/g, ' ');
+    const name = [...n].length <= 16 && /^[\p{L}\p{N}](?:[\p{L}\p{N}\p{M} ._'-]*[\p{L}\p{N}\p{M}])?$/u.test(n) ? n : '';
+    $('intro').textContent = name ? fill(D.t.challengeNamed, { time, name }) : fill(D.t.challenge, { time });
+    referrer += '&t=' + seconds + (name ? '&n=' + encodeURIComponent(name) : '');
+  }
 } else if (raw) {
   $('intro').textContent = D.t.invalid;
 }
